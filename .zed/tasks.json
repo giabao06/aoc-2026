@@ -1,0 +1,12 @@
+[
+  {
+    "label": "build and run part1",
+    "command": "cd ${ZED_DIRNAME} && ../build.sh 01",
+    "use_new_terminal": true
+  },
+  {
+    "label": "build and run part2",
+    "command": "cd ${ZED_DIRNAME} && ../build.sh 02",
+    "use_new_terminal": true
+  }
+]
