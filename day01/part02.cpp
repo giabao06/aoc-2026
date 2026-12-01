@@ -1,7 +1,5 @@
 #include "common.h"
 
-typedef unsigned long long ull;
-
 int main(){
     std::ifstream infile = loadInput();
     std::vector<std::pair<ull, int>> cnt;
