@@ -1,5 +1,5 @@
 #include "common.h"
-
+#include <algorithm>
 /**
   * distance of points relative to R.
   * the r entry is the distance of the *next* r point relative to it
@@ -13,15 +13,12 @@ int main(){
     char curr_point = 'r';
     int dist = 0;
     std::string sorted_inst = "";
-    while (inst.find('r') != inst.npos) {
-        sorted_inst += 'r';
-        inst.erase(inst.find('r'),1);
-    }
+    std::string::difference_type r_count = std::count(inst.begin(), inst.end(), 'r');
+    sorted_inst.append(static_cast<size_t>(r_count), 'r');
+
     for (auto it = INSTRUCTIONS.end(); it > INSTRUCTIONS.begin(); it--) {
-        while (inst.find(it->first) != inst.npos) {
-            sorted_inst += it->first;
-            inst.erase(inst.find(it->first),1);
-        };
+        std::string::difference_type char_count = std::count(inst.begin(), inst.end(), it -> first);
+        sorted_inst.append(static_cast<size_t>(char_count), it -> first);
     }
     std::printf("Sorted instructions: %s\n", sorted_inst.c_str());
     for (char c:sorted_inst) {
