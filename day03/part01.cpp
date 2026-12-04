@@ -28,11 +28,7 @@ int main(){
     while (!v.empty()) {
         std::pair<uint, uint> curr_point = v.front();
         v.pop_front();
-        // filter out all the element with the same Y-coordinate
-        std::vector<std::pair<uint, uint>> vx;
-        std::copy_if(v.begin(), v.end(), std::back_inserter(vx), [&curr_point](std::pair<uint, uint> a){ return a.second == curr_point.second; });
-        // from current point to all points in the same y-coordinate:
-        for (auto it = vx.begin(); it < vx.end(); it++) {
+        for (auto it = v.begin(); it < std::find_if(v.begin(), v.end(), [&curr_point](std::pair<uint, uint>a){ return curr_point.second != a.second;}); it++) {
             /**
              * figure out which points are needed to construct a square with the points curr_point and
              * another point whithin the same Y-coordinate
